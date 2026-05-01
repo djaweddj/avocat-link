@@ -1,6 +1,6 @@
 import React, { useState } from 'react'
 import { supabase } from '../utils/supabaseClient'
-import { useNavigate } from 'react-router-dom'
+import { useNavigate, Link } from 'react-router-dom'  // Make sure Link is imported
 
 function Login() {
   const [email, setEmail] = useState('')
@@ -30,12 +30,7 @@ function Login() {
   return (
     <div className="auth-container">
       <div className="auth-card">
-        <div className="auth-header">
-          <span className="auth-icon">⚖️</span>
-          <h2>Welcome to Avocat-Link</h2>
-          <p>Login to access your legal consultations</p>
-        </div>
-
+        <h2>Welcome to Avocat-Link</h2>
         <form onSubmit={handleLogin}>
           <div className="form-group">
             <label>Email Address</label>
@@ -61,14 +56,14 @@ function Login() {
 
           {error && <div className="error-message">❌ {error}</div>}
 
-          <button type="submit" disabled={loading} className="login-btn">
+          <button type="submit" disabled={loading}>
             {loading ? 'Logging in...' : 'Login'}
           </button>
         </form>
 
         <div className="auth-footer">
           <p>
-            Don't have an account? <a href="/signup">Sign up here</a>
+            Don't have an account? <Link to="/signup">Sign up here</Link>
           </p>
         </div>
       </div>
