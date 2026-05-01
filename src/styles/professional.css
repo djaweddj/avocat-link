@@ -1,0 +1,1305 @@
+/* Professional Law Firm Theme - Main Styles */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+/* Navbar Professional */
+.navbar-professional {
+  background: #0a0e17;
+  border-bottom: 1px solid #1a1f2e;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  transition: all 0.3s ease;
+}
+
+.navbar-professional.scrolled {
+  background: rgba(10, 14, 23, 0.95);
+  backdrop-filter: blur(10px);
+}
+
+.nav-container-professional {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 1rem 2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.nav-logo-professional {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+}
+
+.logo-icon {
+  font-size: 32px;
+}
+
+.logo-text {
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  color: #ffffff;
+}
+
+.logo-subtitle {
+  font-size: 10px;
+  color: #c9a03d;
+  letter-spacing: 1px;
+  display: block;
+}
+
+.nav-links-professional {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.nav-link-professional {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 20px;
+  color: #a0aec0;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 500;
+  border-radius: 8px;
+  transition: all 0.3s ease;
+}
+
+.nav-link-professional:hover {
+  color: #ffffff;
+  background: rgba(201, 160, 61, 0.1);
+}
+
+.nav-link-professional.active {
+  color: #c9a03d;
+  background: rgba(201, 160, 61, 0.15);
+}
+
+.nav-user-section {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin-left: 20px;
+  padding-left: 20px;
+  border-left: 1px solid #1a1f2e;
+}
+
+.nav-user-name {
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.logout-btn-professional {
+  background: none;
+  border: 1px solid #2d3748;
+  color: #a0aec0;
+  padding: 8px 16px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 13px;
+  transition: all 0.3s ease;
+}
+
+.logout-btn-professional:hover {
+  border-color: #c9a03d;
+  color: #c9a03d;
+}
+
+.nav-auth-buttons {
+  display: flex;
+  gap: 12px;
+}
+
+.nav-login-btn {
+  padding: 10px 20px;
+  color: #a0aec0;
+  text-decoration: none;
+  font-size: 14px;
+}
+
+.nav-signup-btn {
+  padding: 10px 24px;
+  background: #c9a03d;
+  color: #0a0e17;
+  text-decoration: none;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 600;
+  transition: all 0.3s ease;
+}
+
+.nav-signup-btn:hover {
+  background: #b8902e;
+  transform: translateY(-1px);
+}
+
+/* Login Page Professional */
+.login-professional {
+  min-height: 100vh;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.login-bg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(135deg, #0a0e17 0%, #1a1f2e 100%);
+  z-index: -2;
+}
+
+.login-bg::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" opacity="0.05"><path fill="white" d="M50,0 L61.8,38.2 L100,50 L61.8,61.8 L50,100 L38.2,61.8 L0,50 L38.2,38.2 Z"/></svg>') repeat;
+  z-index: -1;
+}
+
+.login-container {
+  max-width: 450px;
+  width: 100%;
+  padding: 2rem;
+}
+
+.login-brand {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.brand-icon {
+  font-size: 48px;
+  display: block;
+  margin-bottom: 1rem;
+}
+
+.login-brand h1 {
+  font-size: 28px;
+  color: #ffffff;
+  letter-spacing: 2px;
+  margin-bottom: 0.5rem;
+}
+
+.login-brand p {
+  color: #c9a03d;
+  font-size: 12px;
+  letter-spacing: 1px;
+}
+
+.login-card {
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 20px;
+  padding: 2rem;
+}
+
+.login-card h2 {
+  color: #ffffff;
+  font-size: 24px;
+  margin-bottom: 0.5rem;
+}
+
+.login-subtitle {
+  color: #a0aec0;
+  font-size: 14px;
+  margin-bottom: 2rem;
+}
+
+.input-group {
+  margin-bottom: 1.5rem;
+}
+
+.input-group label {
+  display: block;
+  color: #a0aec0;
+  font-size: 13px;
+  margin-bottom: 0.5rem;
+}
+
+.input-group input {
+  width: 100%;
+  padding: 12px 16px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 10px;
+  color: #ffffff;
+  font-size: 14px;
+  transition: all 0.3s ease;
+}
+
+.input-group input:focus {
+  outline: none;
+  border-color: #c9a03d;
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.login-btn {
+  width: 100%;
+  padding: 14px;
+  background: #c9a03d;
+  color: #0a0e17;
+  border: none;
+  border-radius: 10px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.login-btn:hover {
+  background: #b8902e;
+  transform: translateY(-2px);
+}
+
+.login-footer {
+  text-align: center;
+  margin-top: 2rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.login-footer p {
+  color: #a0aec0;
+  font-size: 14px;
+}
+
+.login-footer a {
+  color: #c9a03d;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.error-alert {
+  background: rgba(239, 68, 68, 0.15);
+  border: 1px solid rgba(239, 68, 68, 0.3);
+  color: #f87171;
+  padding: 12px;
+  border-radius: 10px;
+  margin-bottom: 1.5rem;
+  font-size: 13px;
+}
+
+/* Dashboard Professional */
+.dashboard-professional {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 2rem;
+}
+
+.dashboard-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 2rem;
+}
+
+.dashboard-header h1 {
+  font-size: 28px;
+  color: #1a1f2e;
+  margin-bottom: 0.5rem;
+}
+
+.dashboard-header p {
+  color: #64748b;
+}
+
+.btn-primary {
+  padding: 12px 28px;
+  background: #c9a03d;
+  color: #0a0e17;
+  border: none;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.btn-primary:hover {
+  background: #b8902e;
+  transform: translateY(-2px);
+}
+
+.btn-outline {
+  padding: 10px 24px;
+  background: none;
+  border: 2px solid #c9a03d;
+  color: #c9a03d;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.btn-outline:hover {
+  background: #c9a03d;
+  color: #0a0e17;
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.5rem;
+  margin-bottom: 2.5rem;
+}
+
+.stat-card {
+  background: white;
+  padding: 1.5rem;
+  border-radius: 12px;
+  text-align: center;
+  border: 1px solid #e2e8f0;
+  transition: all 0.3s ease;
+}
+
+.stat-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1);
+}
+
+.stat-value {
+  font-size: 32px;
+  font-weight: 700;
+  color: #c9a03d;
+  margin-bottom: 0.5rem;
+}
+
+.stat-label {
+  color: #64748b;
+  font-size: 14px;
+}
+
+.cases-section {
+  background: white;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid #e2e8f0;
+}
+
+.cases-section h2 {
+  padding: 1.5rem;
+  border-bottom: 1px solid #e2e8f0;
+  font-size: 18px;
+  color: #1a1f2e;
+}
+
+.cases-table {
+  display: flex;
+  flex-direction: column;
+}
+
+.case-row {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1.5fr;
+  gap: 1rem;
+  padding: 1rem 1.5rem;
+  border-bottom: 1px solid #f1f5f9;
+  align-items: center;
+}
+
+.case-row:hover {
+  background: #f8fafc;
+}
+
+.case-lawyer strong {
+  display: block;
+  color: #1a1f2e;
+  font-size: 14px;
+  margin-bottom: 4px;
+}
+
+.case-lawyer span {
+  color: #64748b;
+  font-size: 12px;
+}
+
+.case-date {
+  color: #475569;
+  font-size: 14px;
+}
+
+.status-badge {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.badge-pending {
+  background: #fef3c7;
+  color: #d97706;
+}
+
+.badge-confirmed {
+  background: #d1fae5;
+  color: #059669;
+}
+
+.badge-completed {
+  background: #e0e7ff;
+  color: #4f46e5;
+}
+
+.case-link {
+  color: #c9a03d;
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.case-link:hover {
+  text-decoration: underline;
+}
+
+.empty-state {
+  text-align: center;
+  padding: 3rem;
+}
+
+.empty-state p {
+  color: #64748b;
+  margin-bottom: 1rem;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .stats-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  
+  .case-row {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+  
+  .dashboard-header {
+    flex-direction: column;
+    text-align: center;
+    gap: 1rem;
+  }
+  
+  .nav-container-professional {
+    flex-direction: column;
+    gap: 1rem;
+  }
+  
+  .nav-links-professional {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+}
+
+/* Animations */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.login-card, .stat-card, .case-row {
+  animation: fadeInUp 0.4s ease forwards;
+}
+/* Lawyers List Professional */
+.lawyers-professional {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 2rem;
+}
+
+.lawyers-header {
+  background: linear-gradient(135deg, #0a0e17 0%, #1a1f2e 100%);
+  border-radius: 16px;
+  padding: 3rem 2rem;
+  margin-bottom: 2rem;
+  text-align: center;
+}
+
+.lawyers-header-content h1 {
+  font-size: 32px;
+  color: #ffffff;
+  margin-bottom: 0.5rem;
+}
+
+.lawyers-header-content p {
+  color: #c9a03d;
+  font-size: 16px;
+}
+
+.lawyers-filters {
+  display: flex;
+  gap: 1rem;
+  margin-bottom: 2rem;
+  flex-wrap: wrap;
+}
+
+.search-bar-professional {
+  flex: 2;
+}
+
+.search-bar-professional input {
+  width: 100%;
+  padding: 12px 16px;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  font-size: 14px;
+}
+
+.filter-select {
+  flex: 1;
+}
+
+.filter-select select {
+  width: 100%;
+  padding: 12px 16px;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  background: white;
+  cursor: pointer;
+}
+
+.lawyers-grid-professional {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+  gap: 2rem;
+}
+
+.lawyer-card-professional {
+  background: white;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid #e2e8f0;
+  transition: all 0.3s ease;
+}
+
+.lawyer-card-professional:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+}
+
+.lawyer-card-header {
+  background: linear-gradient(135deg, #1a1f2e 0%, #0a0e17 100%);
+  padding: 1.5rem;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.lawyer-avatar {
+  width: 60px;
+  height: 60px;
+  background: rgba(201, 160, 61, 0.15);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.avatar-icon {
+  font-size: 28px;
+}
+
+.lawyer-title h3 {
+  color: white;
+  font-size: 18px;
+  margin-bottom: 4px;
+}
+
+.lawyer-specialty {
+  color: #c9a03d;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.lawyer-card-body {
+  padding: 1.5rem;
+}
+
+.lawyer-bio {
+  color: #64748b;
+  font-size: 14px;
+  line-height: 1.6;
+  margin-bottom: 1rem;
+}
+
+.lawyer-rate {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 1rem;
+  border-top: 1px solid #e2e8f0;
+}
+
+.rate-label {
+  color: #64748b;
+  font-size: 12px;
+}
+
+.rate-value {
+  color: #c9a03d;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.lawyer-card-footer {
+  padding: 1rem 1.5rem 1.5rem;
+}
+
+.consult-btn-professional {
+  width: 100%;
+  padding: 12px;
+  background: #c9a03d;
+  color: #0a0e17;
+  border: none;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.consult-btn-professional:hover {
+  background: #b8902e;
+  transform: translateY(-2px);
+}
+
+/* Signup Page Professional */
+.signup-professional {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #0a0e17 0%, #1a1f2e 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+}
+
+.signup-container {
+  max-width: 500px;
+  width: 100%;
+}
+
+.signup-brand {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.signup-brand .brand-icon {
+  font-size: 48px;
+  display: block;
+  margin-bottom: 1rem;
+}
+
+.signup-brand h1 {
+  font-size: 28px;
+  color: white;
+  letter-spacing: 2px;
+}
+
+.signup-brand p {
+  color: #c9a03d;
+  font-size: 12px;
+}
+
+.signup-card {
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 20px;
+  padding: 2rem;
+}
+
+.signup-card h2 {
+  color: white;
+  font-size: 24px;
+  margin-bottom: 0.5rem;
+}
+
+.signup-subtitle {
+  color: #a0aec0;
+  font-size: 14px;
+  margin-bottom: 2rem;
+}
+
+.signup-btn {
+  width: 100%;
+  padding: 14px;
+  background: #c9a03d;
+  color: #0a0e17;
+  border: none;
+  border-radius: 10px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.signup-btn:hover {
+  background: #b8902e;
+}
+
+.signup-footer {
+  text-align: center;
+  margin-top: 2rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.signup-footer p {
+  color: #a0aec0;
+}
+
+.signup-footer a {
+  color: #c9a03d;
+  text-decoration: none;
+}
+
+/* Consultation Page Professional */
+.consultation-professional {
+  min-height: 100vh;
+  background: #f5f7fa;
+  padding: 2rem;
+}
+
+.consultation-container {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.consultation-header {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.consultation-header h1 {
+  font-size: 32px;
+  color: #1a1f2e;
+  margin-bottom: 0.5rem;
+}
+
+.consultation-header p {
+  color: #64748b;
+}
+
+.consultation-card {
+  background: white;
+  border-radius: 16px;
+  padding: 2rem;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+}
+
+.form-group-professional {
+  margin-bottom: 1.5rem;
+}
+
+.form-group-professional label {
+  display: block;
+  margin-bottom: 0.5rem;
+  font-weight: 600;
+  color: #1a1f2e;
+}
+
+.form-group-professional input,
+.form-group-professional select,
+.form-group-professional textarea {
+  width: 100%;
+  padding: 12px 16px;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  font-size: 14px;
+}
+
+.form-group-professional input:focus,
+.form-group-professional select:focus,
+.form-group-professional textarea:focus {
+  outline: none;
+  border-color: #c9a03d;
+}
+
+.form-group-professional small {
+  display: block;
+  margin-top: 6px;
+  color: #64748b;
+  font-size: 12px;
+}
+
+.selected-lawyer-info {
+  background: #f7fafc;
+  border-left: 4px solid #c9a03d;
+  padding: 1rem;
+  border-radius: 8px;
+  margin-bottom: 1.5rem;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.info-icon {
+  font-size: 28px;
+}
+
+.selected-lawyer-info div {
+  flex: 1;
+}
+
+.selected-lawyer-info strong {
+  display: block;
+  color: #1a1f2e;
+}
+
+.selected-lawyer-info span {
+  display: block;
+  color: #64748b;
+  font-size: 13px;
+}
+
+.selected-lawyer-info small {
+  color: #c9a03d;
+  font-weight: 600;
+}
+
+.form-actions-professional {
+  display: flex;
+  gap: 1rem;
+  margin-top: 2rem;
+}
+
+.cancel-btn {
+  flex: 1;
+  padding: 12px;
+  background: #f1f5f9;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.submit-btn-professional {
+  flex: 2;
+  padding: 12px;
+  background: #c9a03d;
+  color: #0a0e17;
+  border: none;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.consultation-info {
+  margin-top: 2rem;
+  padding: 1rem;
+  background: #f7fafc;
+  border-radius: 8px;
+}
+
+.consultation-info h4 {
+  margin-bottom: 0.5rem;
+  color: #1a1f2e;
+}
+
+.consultation-info ul {
+  margin-left: 1.5rem;
+  color: #64748b;
+  font-size: 13px;
+}
+
+.consultation-info li {
+  margin-bottom: 0.25rem;
+}
+
+.success-alert {
+  background: #d1fae5;
+  color: #065f46;
+  padding: 12px;
+  border-radius: 8px;
+  margin-bottom: 1.5rem;
+}
+
+.empty-state-lawyers {
+  text-align: center;
+  padding: 4rem;
+  background: white;
+  border-radius: 12px;
+}
+/* Consultation Page - Dark Theme */
+.consultation-professional {
+  min-height: 100vh;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+}
+
+.consultation-bg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(135deg, #0a0e17 0%, #1a1f2e 100%);
+  z-index: -2;
+}
+
+.consultation-bg::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" opacity="0.05"><path fill="white" d="M50,0 L61.8,38.2 L100,50 L61.8,61.8 L50,100 L38.2,61.8 L0,50 L38.2,38.2 Z"/></svg>') repeat;
+  z-index: -1;
+}
+
+.consultation-container {
+  max-width: 800px;
+  width: 100%;
+  position: relative;
+  z-index: 1;
+}
+
+.consultation-header {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.header-icon {
+  font-size: 48px;
+  display: block;
+  margin-bottom: 1rem;
+}
+
+.consultation-header h1 {
+  font-size: 32px;
+  color: #ffffff;
+  margin-bottom: 0.5rem;
+}
+
+.consultation-header p {
+  color: #c9a03d;
+  font-size: 14px;
+}
+
+.consultation-card {
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 20px;
+  padding: 2rem;
+}
+
+/* Signup Page - Matching Login Theme */
+.signup-professional {
+  min-height: 100vh;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+}
+
+.signup-bg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(135deg, #0a0e17 0%, #1a1f2e 100%);
+  z-index: -2;
+}
+
+.signup-bg::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" opacity="0.05"><path fill="white" d="M50,0 L61.8,38.2 L100,50 L61.8,61.8 L50,100 L38.2,61.8 L0,50 L38.2,38.2 Z"/></svg>') repeat;
+  z-index: -1;
+}
+
+.signup-container {
+  max-width: 500px;
+  width: 100%;
+  position: relative;
+  z-index: 1;
+}
+
+.signup-brand {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.signup-brand .brand-icon {
+  font-size: 48px;
+  display: block;
+  margin-bottom: 1rem;
+}
+
+.signup-brand h1 {
+  font-size: 28px;
+  color: #ffffff;
+  letter-spacing: 2px;
+  margin-bottom: 0.5rem;
+}
+
+.signup-brand p {
+  color: #c9a03d;
+  font-size: 12px;
+  letter-spacing: 1px;
+}
+
+.signup-card {
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 20px;
+  padding: 2rem;
+}
+
+.signup-card h2 {
+  color: #ffffff;
+  font-size: 24px;
+  margin-bottom: 0.5rem;
+}
+
+.signup-subtitle {
+  color: #a0aec0;
+  font-size: 14px;
+  margin-bottom: 2rem;
+}
+
+.input-group {
+  margin-bottom: 1.5rem;
+}
+
+.input-group label {
+  display: block;
+  color: #a0aec0;
+  font-size: 13px;
+  margin-bottom: 0.5rem;
+}
+
+.input-group input {
+  width: 100%;
+  padding: 12px 16px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 10px;
+  color: #ffffff;
+  font-size: 14px;
+  transition: all 0.3s ease;
+}
+
+.input-group input:focus {
+  outline: none;
+  border-color: #c9a03d;
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.signup-btn {
+  width: 100%;
+  padding: 14px;
+  background: #c9a03d;
+  color: #0a0e17;
+  border: none;
+  border-radius: 10px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.signup-btn:hover {
+  background: #b8902e;
+  transform: translateY(-2px);
+}
+
+.signup-footer {
+  text-align: center;
+  margin-top: 2rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.signup-footer p {
+  color: #a0aec0;
+  font-size: 14px;
+}
+
+.signup-footer a {
+  color: #c9a03d;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.error-alert {
+  background: rgba(239, 68, 68, 0.15);
+  border: 1px solid rgba(239, 68, 68, 0.3);
+  color: #f87171;
+  padding: 12px;
+  border-radius: 10px;
+  margin-bottom: 1.5rem;
+  font-size: 13px;
+}
+
+.success-alert {
+  background: rgba(34, 197, 94, 0.15);
+  border: 1px solid rgba(34, 197, 94, 0.3);
+  color: #4ade80;
+  padding: 12px;
+  border-radius: 10px;
+  margin-bottom: 1.5rem;
+  font-size: 13px;
+}
+/* Ensure gold color for welcome name */
+.dashboard-header h1 span {
+  color: #c9a03d !important;
+  background: transparent !important;
+}
+/* Delete button styles */
+.case-delete {
+  text-align: right;
+  min-width: 100px;
+}
+
+.case-delete button {
+  transition: all 0.3s ease;
+}
+
+.case-delete button:hover {
+  transform: scale(1.05);
+}
+
+/* Update case-row grid to include delete column */
+.case-row {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1.5fr 100px;
+  gap: 1rem;
+  padding: 1rem 1.5rem;
+  border-bottom: 1px solid #f1f5f9;
+  align-items: center;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .case-row {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+  
+  .case-delete {
+    text-align: left;
+  }
+}
+/* Delete button styles */
+.case-delete {
+  text-align: right;
+  min-width: 120px;
+}
+
+.delete-btn {
+  padding: 6px 12px;
+  background: none;
+  border: 1px solid #ef4444;
+  color: #ef4444;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  transition: all 0.3s ease;
+}
+
+.delete-btn:hover {
+  background: #ef4444;
+  color: white;
+  transform: scale(1.02);
+}
+
+.delete-confirm-buttons {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: #1a1f2e;
+  padding: 4px 8px;
+  border-radius: 6px;
+}
+
+.confirm-text {
+  font-size: 12px;
+  color: #a0aec0;
+}
+
+.confirm-yes-btn {
+  padding: 4px 12px;
+  background: #ef4444;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.confirm-yes-btn:hover {
+  background: #dc2626;
+}
+
+.confirm-no-btn {
+  padding: 4px 12px;
+  background: #64748b;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.confirm-no-btn:hover {
+  background: #475569;
+}
+
+/* Update case-row grid */
+.case-row {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1.5fr 130px;
+  gap: 1rem;
+  padding: 1rem 1.5rem;
+  border-bottom: 1px solid #f1f5f9;
+  align-items: center;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .case-row {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+  
+  .case-delete {
+    text-align: left;
+  }
+  
+  .delete-confirm-buttons {
+    justify-content: flex-start;
+  }
+}

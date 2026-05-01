@@ -4,12 +4,20 @@ import { useNavigate } from 'react-router-dom'
 
 function LawyersList() {
   const [lawyers, setLawyers] = useState([])
+  const [filteredLawyers, setFilteredLawyers] = useState([])
   const [loading, setLoading] = useState(true)
+  const [searchTerm, setSearchTerm] = useState('')
+  const [selectedSpecialty, setSelectedSpecialty] = useState('')
+  const [specialties, setSpecialties] = useState([])
   const navigate = useNavigate()
 
   useEffect(() => {
     fetchLawyers()
   }, [])
+
+  useEffect(() => {
+    filterLawyers()
+  }, [searchTerm, selectedSpecialty, lawyers])
 
   const fetchLawyers = async () => {
     try {
@@ -20,6 +28,10 @@ function LawyersList() {
 
       if (error) throw error
       setLawyers(data || [])
+      setFilteredLawyers(data || [])
+      
+      const uniqueSpecialties = [...new Set(data.map(lawyer => lawyer.specialty).filter(Boolean))]
+      setSpecialties(uniqueSpecialties)
     } catch (err) {
       console.error(err)
     } finally {
@@ -27,33 +39,89 @@ function LawyersList() {
     }
   }
 
+  const filterLawyers = () => {
+    let filtered = [...lawyers]
+    if (searchTerm) {
+      filtered = filtered.filter(lawyer =>
+        lawyer.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
+        lawyer.specialty?.toLowerCase().includes(searchTerm.toLowerCase())
+      )
+    }
+    if (selectedSpecialty) {
+      filtered = filtered.filter(lawyer => lawyer.specialty === selectedSpecialty)
+    }
+    setFilteredLawyers(filtered)
+  }
+
   const handleConsult = (lawyerId) => {
     navigate(`/new-consultation?lawyerId=${lawyerId}`)
   }
 
   if (loading) {
-    return <div style={{ textAlign: 'center', padding: '50px' }}>Loading lawyers...</div>
+    return <div className="loading-container"><div className="loading-spinner"></div></div>
   }
 
   return (
-    <div style={{ maxWidth: '1200px', margin: '0 auto', padding: '20px' }}>
-      <h1>Our Lawyers</h1>
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(300px, 1fr))', gap: '20px' }}>
-        {lawyers.map(lawyer => (
-          <div key={lawyer.id} style={{ border: '1px solid #ddd', padding: '20px', borderRadius: '8px' }}>
-            <h3>{lawyer.name}</h3>
-            <p><strong>{lawyer.specialty}</strong></p>
-            <p>{lawyer.bio}</p>
-            <p>Rate: ${lawyer.hourly_rate}/hour</p>
-            <button 
-              onClick={() => handleConsult(lawyer.id)}
-              style={{ background: '#667eea', color: 'white', border: 'none', padding: '10px 20px', borderRadius: '5px', cursor: 'pointer' }}
-            >
-              Book Consultation
-            </button>
-          </div>
-        ))}
+    <div className="lawyers-professional">
+      <div className="lawyers-header">
+        <div className="lawyers-header-content">
+          <h1>Our Legal Experts</h1>
+          <p>Experienced attorneys specializing in various areas of law</p>
+        </div>
       </div>
+
+      <div className="lawyers-filters">
+        <div className="search-bar-professional">
+          <input
+            type="text"
+            placeholder="Search by name or specialty..."
+            value={searchTerm}
+            onChange={(e) => setSearchTerm(e.target.value)}
+          />
+        </div>
+        <div className="filter-select">
+          <select value={selectedSpecialty} onChange={(e) => setSelectedSpecialty(e.target.value)}>
+            <option value="">All Specialties</option>
+            {specialties.map((specialty, index) => (
+              <option key={index} value={specialty}>{specialty}</option>
+            ))}
+          </select>
+        </div>
+      </div>
+
+      {filteredLawyers.length === 0 ? (
+        <div className="empty-state-lawyers">
+          <p>No lawyers found matching your criteria</p>
+        </div>
+      ) : (
+        <div className="lawyers-grid-professional">
+          {filteredLawyers.map((lawyer) => (
+            <div key={lawyer.id} className="lawyer-card-professional">
+              <div className="lawyer-card-header">
+                <div className="lawyer-avatar">
+                  <span className="avatar-icon">⚖️</span>
+                </div>
+                <div className="lawyer-title">
+                  <h3>{lawyer.name}</h3>
+                  <span className="lawyer-specialty">{lawyer.specialty}</span>
+                </div>
+              </div>
+              <div className="lawyer-card-body">
+                <p className="lawyer-bio">{lawyer.bio || 'Experienced legal professional dedicated to providing expert counsel.'}</p>
+                <div className="lawyer-rate">
+                  <span className="rate-label">Hourly Rate</span>
+                  <span className="rate-value">${lawyer.hourly_rate}/hr</span>
+                </div>
+              </div>
+              <div className="lawyer-card-footer">
+                <button onClick={() => handleConsult(lawyer.id)} className="consult-btn-professional">
+                  Schedule Consultation
+                </button>
+              </div>
+            </div>
+          ))}
+        </div>
+      )}
     </div>
   )
 }
