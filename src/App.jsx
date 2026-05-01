@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react'
 import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom'
 import { supabase } from './utils/supabaseClient'
+import './App.css'  // Make sure this line exists
 
 // Lazy load components to avoid import issues
 const Login = React.lazy(() => import('./components/Login'))
