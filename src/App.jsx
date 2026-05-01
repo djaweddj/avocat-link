@@ -1,13 +1,14 @@
 import React, { useState, useEffect } from 'react'
 import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom'
 import { supabase } from './utils/supabaseClient'
-import Login from './components/Login'
-import Signup from './components/Signup'
-import Dashboard from './components/Dashboard'
-import LawyersList from './components/LawyersList'
-import NewConsultation from './components/NewConsultation'
-import Navbar from './components/Navbar'
-import './App.css'
+
+// Lazy load components to avoid import issues
+const Login = React.lazy(() => import('./components/Login'))
+const Signup = React.lazy(() => import('./components/Signup'))
+const Dashboard = React.lazy(() => import('./components/Dashboard'))
+const LawyersList = React.lazy(() => import('./components/LawyersList'))
+const NewConsultation = React.lazy(() => import('./components/NewConsultation'))
+const Navbar = React.lazy(() => import('./components/Navbar'))
 
 function App() {
   const [session, setSession] = useState(null)
@@ -27,14 +28,14 @@ function App() {
   }, [])
 
   if (loading) {
-    return <div className="loading-container">Loading...</div>
+    return <div>Loading...</div>
   }
 
   return (
     <Router>
-      <div className="app">
+      <React.Suspense fallback={<div>Loading...</div>}>
         <Navbar session={session} />
-        <main className="main-content">
+        <div style={{ padding: '20px' }}>
           <Routes>
             <Route path="/login" element={!session ? <Login /> : <Navigate to="/dashboard" />} />
             <Route path="/signup" element={!session ? <Signup /> : <Navigate to="/dashboard" />} />
@@ -43,8 +44,8 @@ function App() {
             <Route path="/new-consultation" element={session ? <NewConsultation /> : <Navigate to="/login" />} />
             <Route path="/" element={<Navigate to={session ? "/dashboard" : "/login"} />} />
           </Routes>
-        </main>
-      </div>
+        </div>
+      </React.Suspense>
     </Router>
   )
 }
